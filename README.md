@@ -125,6 +125,7 @@ Proven end to end so far: **Claude** (December 2026, from a fresh clone, through
 | Where | The connector screen in Muse, with the bridge's public address plus `/mcp` as the server address |
 | Callback address | `https://agent.meta.ai/api/hatch/oauth/callback` |
 | What it needs | The discovery documents must list `scopes_supported`, or Muse asks for a "Client ID" and will not register. The kit publishes `["mcp"]` in both documents. |
+| Proven | Not yet against this kit |
 | Watch for | Muse registers a new client every time you remove and add the connector, so approve the new one each time. Google sign-in does not load inside Muse's built-in browser: choose the emailed code on the Access page. |
 
 ### Claude
