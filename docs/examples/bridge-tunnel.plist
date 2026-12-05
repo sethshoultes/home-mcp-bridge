@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- launchd job for Recipe A on a Mac (docs/relay-vps.md).
+     Save as ~/Library/LaunchAgents/com.example.bridge-tunnel.plist.
+     Replace /path/to/tunnel_key and the user name. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.example.bridge-tunnel</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/ssh</string>
+    <string>-N</string>
+    <string>-i</string>
+    <string>/path/to/tunnel_key</string>
+    <string>-o</string>
+    <string>IdentitiesOnly=yes</string>
+    <string>-o</string>
+    <string>BatchMode=yes</string>
+    <string>-o</string>
+    <string>ExitOnForwardFailure=yes</string>
+    <string>-o</string>
+    <string>ServerAliveInterval=30</string>
+    <string>-o</string>
+    <string>ServerAliveCountMax=3</string>
+    <string>-R</string>
+    <string>127.0.0.1:18377:127.0.0.1:8765</string>
+    <string>tunnel@203.0.113.10</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>30</integer>
+  <key>StandardErrorPath</key>
+  <string>/path/to/bridge-tunnel.log</string>
+</dict>
+</plist>

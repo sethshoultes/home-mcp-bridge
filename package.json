@@ -1,0 +1,18 @@
+{
+  "name": "home-mcp-bridge",
+  "version": "0.0.0",
+  "description": "Put an MCP server on your own computer in front of AI apps, with an exact-path gate and an OAuth sign-in.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/front.mjs",
+    "clients": "node src/clients.mjs",
+    "gate": "node src/gate.mjs",
+    "keygen": "node src/keygen.mjs",
+    "example": "node examples/echo-mcp.mjs",
+    "test": "node --test"
+  }
+}

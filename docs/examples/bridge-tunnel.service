@@ -1,0 +1,19 @@
+# systemd unit for Recipe A on a Linux home machine (docs/relay-vps.md).
+# Save as ~/.config/systemd/user/bridge-tunnel.service, then:
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now bridge-tunnel
+# Replace /path/to/tunnel_key.
+[Unit]
+Description=Reverse SSH tunnel to the bridge relay
+
+[Service]
+ExecStart=/usr/bin/ssh -N -i /path/to/tunnel_key \
+  -o IdentitiesOnly=yes -o BatchMode=yes \
+  -o ExitOnForwardFailure=yes \
+  -o ServerAliveInterval=30 -o ServerAliveCountMax=3 \
+  -R 127.0.0.1:18377:127.0.0.1:8765 tunnel@203.0.113.10
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=default.target
