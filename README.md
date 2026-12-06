@@ -18,10 +18,10 @@ Node 24 or later. No runtime dependencies.
 
 This path ends with the sample server in `examples/echo-mcp.mjs` connected to an app. Swap in your own MCP server later by changing `BRIDGE_MCP_UPSTREAM`.
 
-1. **Clone it.** Replace `<owner>` with the account that publishes the kit.
+1. **Clone it.**
 
    ```
-   git clone https://github.com/<owner>/home-mcp-bridge.git
+   git clone https://github.com/sethshoultes/home-mcp-bridge.git
    cd home-mcp-bridge
    ```
 
